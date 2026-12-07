@@ -40,8 +40,6 @@
       push('cta_click', { cta: 'sticky_bonus', link_text: text });
     } else if (a.closest('.demo-play, .v10-demo')) {
       push('cta_click', { cta: 'demo_block', link_text: text });
-    } else if (a.closest('.wa-capture')) {
-      push('cta_click', { cta: 'whatsapp_capture', link_text: text });
     } else if (a.classList.contains('zoom')) {
       push('gallery_zoom', { image: url.pathname });
     }
