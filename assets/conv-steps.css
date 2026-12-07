@@ -22,8 +22,8 @@
 .next-step a:hover{background:#0f2138;text-decoration:none}
 
 /* 4. Chips de dinheiro / confianca / suporte */
-.money-steps .lead-chip{background:#1f9d55;color:#fff}
-.money-steps .lead-chip:hover{background:#17844a;text-decoration:none}
+.chips.money-steps a.lead-chip{background:#1f9d55;color:#fff}
+.chips.money-steps a.lead-chip:hover{background:#17844a;text-decoration:none}
 
 /* 5. Link de cadastro nas paginas de cliente */
 .signup-line{margin:8px 0 0}
