@@ -1,11 +1,32 @@
-/* Event layer: pushes user actions to window.dataLayer (GTM-T385PCF4) */
+/* Event layer: pushes user actions to window.dataLayer (GTM-T385PCF4) and to GA4 */
 (function () {
   window.dataLayer = window.dataLayer || [];
   var push = function (event, data) {
     var payload = { event: event, page_path: location.pathname };
     if (data) { for (var k in data) { payload[k] = data[k]; } }
     window.dataLayer.push(payload);
+    /* GA4 direto: o container GTM nao repassa eventos do dataLayer para o GA4,
+       entao enviamos o evento tambem via gtag('event') com a mesma carga. */
+    var params = {};
+    for (var p in payload) {
+      if (p === 'event') continue;
+      var v = payload[p];
+      params[p] = (typeof v === 'string') ? v.slice(0, 100) : v;
+    }
+    gtagSend(event, params);
   };
+  var gtagSend = function (event, params) {
+    if (typeof window.gtag === 'function') {
+      try { window.gtag('event', event, params); return; } catch (e) {}
+    }
+    /* fallback: enfileira no padrao gtag.js e mantem o dataLayer alimentado */
+    if (typeof window.gtag !== 'function') {
+      window.gtag = function () { (window.gtag.q = window.gtag.q || []).push(arguments); };
+    }
+    try { window.gtag('event', event, params); } catch (e) {}
+  };
+  /* exposto para os formularios de atendimento (saque/deposito) */
+  window.siteTrack = push;
 
   /* --- outbound link + contact + internal CTA clicks (delegation) --- */
   document.addEventListener('click', function (e) {
@@ -76,7 +97,7 @@
         io.unobserve(f);
       });
     }, { threshold: 0.5 });
-    document.querySelectorAll('iframe[src*="/embed/"]').forEach(function (f) { io.observe(f); });
+    document.querySelectorAll('iframe[src*="\/embed\/"]').forEach(function (f) { io.observe(f); });
   }
 
   /* --- site search --- */
