@@ -54,3 +54,7 @@
 .dp-step{display:none}
 .dp-step.is-active{display:block}
 .dp-chat[hidden]{display:none}
+
+.dp-consent{display:flex;gap:8px;align-items:flex-start;font-size:13px;color:#52647a;margin:12px 0 2px}
+.dp-consent input{width:16px;height:16px;flex:none;margin-top:2px}
+.dp-consent a{color:#245ac4}

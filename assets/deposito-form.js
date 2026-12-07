@@ -20,7 +20,7 @@
   card.querySelectorAll('[data-dp-step]').forEach(function (el) { steps[el.getAttribute('data-dp-step')] = el; });
   var chat = card.querySelector('[data-dp-chat]');
   var dots = card.querySelectorAll('[data-dp-dot]');
-  var data = { valor: '', metodo: '', id1win: '', whatsapp: '', nome: '', website: '', origem: location.pathname, ts: new Date().toISOString() };
+  var data = { valor: '', metodo: '', id1win: '', whatsapp: '', nome: '', website: '', consent: 0, origem: location.pathname, ts: new Date().toISOString() };
   var maxStep = 1;
 
   function track(event, extra) {
@@ -148,6 +148,13 @@
       markInvalid('dp-whats', false); markInvalid('dp-nome', false);
       data.whatsapp = w;
       data.nome = nome;
+      var consBox = card.querySelector('[name="consent"]');
+      if (!consBox || !consBox.checked) {
+        setErr(5, 'Precisamos da sua autorização para entrar em contato.');
+        track(EV + 'validation_error', { step: 5, field: 'consent', message: 'consentimento' });
+        return false;
+      }
+      data.consent = 1;
       data.website = (card.querySelector('[name="website"]') || {}).value || '';
       return true;
     }

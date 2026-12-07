@@ -92,9 +92,11 @@ export async function onRequestPost(context) {
   const enome = erroNome(nome);
   if (enome) return json({ ok: false, error: enome }, 400);
 
+  const consentOk = body && (body.consent === true || body.consent === 'true' || body.consent === 1 || body.consent === '1');
+  if (!consentOk) return json({ ok: false, error: 'consentimento' }, 400);
   const stmt = env.DB.prepare(
-    'INSERT INTO deposito_leads (created_at, valor, metodo, id1win, whatsapp, nome, origem, user_agent) VALUES (?, ?, ?, ?, ?, ?, ?, ?)'
-  ).bind(new Date().toISOString(), valor, metodo, id1win, whatsapp, nome, origem, agent);
+    'INSERT INTO deposito_leads (created_at, valor, metodo, id1win, whatsapp, nome, origem, user_agent, consent) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)'
+  ).bind(new Date().toISOString(), valor, metodo, id1win, whatsapp, nome, origem, agent, 1);
 
   try {
     const res = await stmt.run();

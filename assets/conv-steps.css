@@ -1,0 +1,42 @@
+/* Blocos de conversao: dinheiro real, proximo passo, oferta e navegacao linear.
+   Arquivo novo (URL nova = sem cache antigo) ligado em todas as paginas. */
+
+/* 1. Bloco "Jogar com dinheiro real" */
+.money-next{margin:30px 0;padding:22px 24px;border:1px solid #d9e3f0;border-left:5px solid #1f9d55;border-radius:0 14px 14px 0;background:#f4f9f5}
+.money-next h2{font-size:22px;margin:0 0 8px;letter-spacing:-.03em;color:#142b49}
+.money-next p{margin:0 0 14px;font-size:16px;color:#34465d}
+.money-next-links{display:flex;flex-wrap:wrap;gap:10px}
+.money-next-links a{display:inline-flex;align-items:center;min-height:44px;padding:10px 18px;border-radius:999px;font-weight:700;font-size:15px;text-decoration:none;background:#142b49;color:#fff}
+.money-next-links a:hover{background:#0f2138;text-decoration:none}
+.money-next-links a.alt{background:#e8effb;color:#142b49}
+.money-next-links a.alt:hover{background:#d7e4f7}
+
+/* 2. Botao de oferta (link de afiliado) */
+.cta{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:12px 22px;border-radius:12px;background:#1f9d55;color:#fff;font-weight:750;font-size:15px;text-decoration:none;margin:6px 0 18px}
+.cta:hover{background:#17844a;text-decoration:none}
+
+/* 3. Bloco "Proximo passo" */
+.next-step{margin:22px 0;padding:16px 20px;border:1px solid #e3e9f2;border-radius:14px;background:#f7f9fc}
+.next-step .related-title{font-weight:650;font-size:14px;margin:0 0 8px;color:#52647a}
+.next-step a{display:inline-flex;align-items:center;min-height:42px;padding:9px 16px;border-radius:999px;background:#142b49;color:#fff;font-weight:700;font-size:15px;text-decoration:none}
+.next-step a:hover{background:#0f2138;text-decoration:none}
+
+/* 4. Chips de dinheiro / confianca / suporte */
+.money-steps .lead-chip{background:#1f9d55;color:#fff}
+.money-steps .lead-chip:hover{background:#17844a;text-decoration:none}
+
+/* 5. Link de cadastro nas paginas de cliente */
+.signup-line{margin:8px 0 0}
+.signup-line a{color:#245ac4;font-weight:650;text-decoration:underline;text-underline-offset:3px}
+
+/* 6. Navegacao linear por capitulos (cluster editorial) */
+.chapter-nav{margin:38px 0;padding:22px 0;border-top:2px solid #10243c;border-bottom:1px solid #d5dde7}
+.chapter-kicker{font-size:12px;font-weight:800;letter-spacing:.09em;color:#004eeb;margin:0 0 12px}
+.chapter-links{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.chapter-links a{display:flex;flex-direction:column;gap:6px;padding:15px 18px;background:#eef2f6;color:#10243c;text-decoration:none;border-radius:5px}
+.chapter-links .chapter-next{background:#10243c;color:#fff}
+.chapter-links .chapter-next small{color:#bfff38}
+.chapter-links small{font-size:13px;font-weight:650}
+.chapter-links strong{font-size:18px;line-height:1.25}
+.chapter-links a:hover{text-decoration:underline}
+@media(max-width:700px){.chapter-links{grid-template-columns:1fr}.chapter-links .chapter-next{grid-row:1}}

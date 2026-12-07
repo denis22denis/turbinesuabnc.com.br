@@ -53,3 +53,7 @@
 .sq-step{display:none}
 .sq-step.is-active{display:block}
 .sq-chat[hidden]{display:none}
+
+.sq-consent{display:flex;gap:8px;align-items:flex-start;font-size:13px;color:#52647a;margin:12px 0 2px}
+.sq-consent input{width:16px;height:16px;flex:none;margin-top:2px}
+.sq-consent a{color:#245ac4}

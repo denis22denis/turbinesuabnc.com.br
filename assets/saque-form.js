@@ -21,7 +21,7 @@
   card.querySelectorAll('[data-sq-step]').forEach(function (el) { steps[el.getAttribute('data-sq-step')] = el; });
   var chat = card.querySelector('[data-sq-chat]');
   var dots = card.querySelectorAll('[data-sq-dot]');
-  var data = { valor: '', id1win: '', whatsapp: '', nome: '', website: '', origem: location.pathname, ts: new Date().toISOString() };
+  var data = { valor: '', id1win: '', whatsapp: '', nome: '', website: '', consent: 0, origem: location.pathname, ts: new Date().toISOString() };
   var maxStep = 1;
 
   /* --- eventos GA4 (um evento por etapa + evento de envio) --- */
@@ -148,6 +148,13 @@
       markInvalid('sq-whats', false); markInvalid('sq-nome', false);
       data.whatsapp = w;
       data.nome = nome;
+      var consBox = card.querySelector('[name="consent"]');
+      if (!consBox || !consBox.checked) {
+        setErr(5, 'Precisamos da sua autorização para entrar em contato.');
+        track(EV + 'validation_error', { step: 5, field: 'consent', message: 'consentimento' });
+        return false;
+      }
+      data.consent = 1;
       data.website = (card.querySelector('[name="website"]') || {}).value || '';
       return true;
     }
